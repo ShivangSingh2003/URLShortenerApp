@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.copy-button {
+  --bs-btn-color: var(--color-accent-text);
+  --bs-btn-border-color: var(--color-border);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--color-surface);
+  --bs-btn-hover-border-color: var(--color-accent-text);
+  --bs-btn-active-color: var(--color-text);
+  --bs-btn-active-bg: var(--color-surface);
+  --bs-btn-active-border-color: var(--color-accent-text);
+  --bs-btn-focus-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-accent-text) 35%, transparent);
+}
+
+.copy-error {
+  max-width: 180px;
+  color: var(--color-error);
+  font-size: 11px;
+  text-align: right;
+}

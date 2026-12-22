@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.error-alert {
+  --bs-alert-color: var(--color-text);
+  --bs-alert-bg: color-mix(in srgb, var(--color-error) 10%, var(--color-surface));
+  --bs-alert-border-color: color-mix(in srgb, var(--color-error) 35%, transparent);
+}

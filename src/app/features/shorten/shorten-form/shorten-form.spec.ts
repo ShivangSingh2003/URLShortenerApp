@@ -1,30 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
-import { UrlApi } from '../../../core/services/url-api';
 import { ShortenForm } from './shorten-form';
 
 describe('ShortenForm', () => {
   let component: ShortenForm;
   let fixture: ComponentFixture<ShortenForm>;
-  const shortUrlResponse = {
-    longUrl: 'https://example.com/long/path',
-    shortUrl: 'https://sho.rt/abc123',
-    createdAt: '2026-12-22T00:00:00.000Z',
-  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ShortenForm],
-      providers: [
-        {
-          provide: UrlApi,
-          useValue: { getShortUrl: () => of(shortUrlResponse) },
-        },
-      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ShortenForm);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
@@ -32,12 +20,39 @@ describe('ShortenForm', () => {
     expect(component).toBeTruthy();
   });
 
-  it('shows the returned short URL after the response without another interaction', async () => {
-    component.shortenUrl(shortUrlResponse.longUrl);
-    await fixture.whenStable();
+  it('emits a valid URL on submit', () => {
+    const longUrl = 'https://example.com/long/path';
+    let emittedUrl: string | undefined;
+    component.longUrlSubmit.subscribe((value) => emittedUrl = value);
 
-    const link: HTMLAnchorElement | null =
-      fixture.nativeElement.querySelector('.result-url');
-    expect(link?.textContent?.trim()).toBe(shortUrlResponse.shortUrl);
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#long-url');
+    input.value = longUrl;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    fixture.nativeElement.querySelector('form').dispatchEvent(
+      new Event('submit', { bubbles: true, cancelable: true }),
+    );
+
+    expect(emittedUrl).toBe(longUrl);
+  });
+
+  it('shows validation messages instead of emitting an invalid URL', () => {
+    let emitted = false;
+    component.longUrlSubmit.subscribe(() => emitted = true);
+    fixture.nativeElement.querySelector('form').dispatchEvent(
+      new Event('submit', { bubbles: true, cancelable: true }),
+    );
+    fixture.detectChanges();
+
+    expect(emitted).toBe(false);
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('Enter a long URL.');
+  });
+
+  it('disables submit while a request is loading', () => {
+    fixture.componentRef.setInput('loading', true);
+    fixture.detectChanges();
+
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('button[type="submit"]');
+    expect(button.disabled).toBe(true);
   });
 });

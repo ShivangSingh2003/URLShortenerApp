@@ -12,10 +12,17 @@ describe('ErrorAlert', () => {
 
     fixture = TestBed.createComponent(ErrorAlert);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('message', 'Invalid URL format.');
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('renders its message as an alert', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('Invalid URL format.');
   });
 });

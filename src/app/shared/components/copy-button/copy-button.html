@@ -1,1 +1,8 @@
-<p>copy-button works!</p>
+<div class="copy-control d-flex flex-column align-items-end gap-1">
+  <button class="btn btn-outline-secondary copy-button" type="button" (click)="copy()">
+    {{ copied() ? 'Copied' : 'Copy link' }}
+  </button>
+  @if (copyError(); as message) {
+    <span class="copy-error" role="status">{{ message }}</span>
+  }
+</div>

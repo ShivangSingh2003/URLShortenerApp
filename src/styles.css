@@ -1,10 +1,53 @@
 :root {
   color-scheme: dark;
-  --app-background: #08070d;
-  --app-foreground: #f8f7ff;
-  --app-muted: #a09baa;
-  --accent-purple: #b78aff;
-  --accent-purple-strong: #9b61f4;
+  --color-bg: #0b0b0f;
+  --color-surface: #15151d;
+  --color-border: #6b6b85;
+  --color-text: #f4f4f8;
+  --color-text-muted: #a1a1b5;
+  --color-primary: #b026ff;
+  --color-primary-text: #ffffff;
+  --color-primary-hover: #9d1ee6;
+  --color-accent-text: #c46bff;
+  --color-error: #ff6b81;
+  --color-success: #4ade80;
+  --radius: 0.75rem;
+  --transition: 150ms ease;
+
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: Inter, "Segoe UI", sans-serif;
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-border-color: var(--color-border);
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: 176, 38, 255;
+  --bs-secondary-bg: var(--color-surface);
+  --bs-tertiary-bg: var(--color-surface);
+  --bs-success: var(--color-success);
+  --bs-success-rgb: 74, 222, 128;
+  --bs-danger: var(--color-error);
+  --bs-danger-rgb: 255, 107, 129;
+  --bs-link-color: var(--color-accent-text);
+  --bs-link-color-rgb: 196, 107, 255;
+  --bs-link-hover-color: var(--color-primary-hover);
+  --bs-link-hover-color-rgb: 157, 30, 230;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-primary-text);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-color: var(--color-primary-text);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: var(--color-primary-text);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+  --bs-btn-focus-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-accent-text) 35%, transparent);
+  --bs-btn-disabled-color: var(--color-primary-text);
+  --bs-btn-disabled-bg: var(--color-primary);
+  --bs-btn-disabled-border-color: var(--color-primary);
 }
 
 html,
@@ -14,7 +57,7 @@ body {
 
 body {
   margin: 0;
-  color: var(--app-foreground);
-  background: var(--app-background);
-  font-family: Inter, "Segoe UI", sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--bs-body-font-family);
 }

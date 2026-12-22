@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.result-panel {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-success) 25%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--color-success) 7%, var(--color-surface));
+}
+
+.result-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: calc(var(--radius) - 0.25rem);
+  color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
+}
+
+.result-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.result-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.result-label {
+  color: var(--color-success);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.result-url {
+  min-width: 0;
+  color: var(--color-accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.result-url:hover,
+.result-url:active {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.result-url:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}

@@ -1,1 +1,12 @@
-<p>short-link-result works!</p>
+<div class="result-panel gap-3 mt-3 p-3" aria-live="polite">
+  <div class="result-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div class="result-copy gap-1">
+    <span class="result-label">YOUR SHORT LINK IS READY</span>
+    <a class="result-url" [href]="response().shortUrl" target="_blank" rel="noopener noreferrer">{{ response().shortUrl }}</a>
+  </div>
+  <app-copy-button [text]="response().shortUrl" />
+</div>
