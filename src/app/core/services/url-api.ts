@@ -1,0 +1,29 @@
+import { Service, inject } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { ICreateShortUrlRequest } from '../models/CreateShortUrlRequest';
+import { apiBaseUrl } from '../../environment';
+import { ICreateShortUrlResponse } from '../models/CreateShortUrlResponse';
+import { catchError, Observable, throwError } from 'rxjs';
+
+@Service()
+export class UrlApi {
+    private http = inject(HttpClient);
+
+    public getShortUrl(createShortUrlRequest: ICreateShortUrlRequest) : Observable<ICreateShortUrlResponse> {
+        return this.http.post<ICreateShortUrlResponse>(`${apiBaseUrl}/api/urls`, createShortUrlRequest).pipe(
+            catchError((error: unknown) => this.handleGetShortUrlError(error))
+        );
+    }
+
+    private handleGetShortUrlError(error: unknown): Observable<never> {
+        if (error instanceof HttpErrorResponse) {
+            const message = error.status === 0
+                ? 'Unable to connect to the server. Check your connection and try again.'
+                : `Unable to get short URL (HTTP ${error.status}).`;
+
+            return throwError(() => new Error(message, { cause: error }));
+        }
+
+        return throwError(() => error);
+    }
+}

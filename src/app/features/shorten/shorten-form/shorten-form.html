@@ -1,0 +1,79 @@
+<main class="shorten-page">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="page-content">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Linklet home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10 13.5 14 9.5M8.5 15l-1 1a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0M15.5 9l1-1a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>linklet</span>
+      </a>
+      <span class="topbar-label"><span class="status-dot"></span> YOUR LINK, REIMAGINED</span>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span></span> THE SMARTER WAY TO SHARE</div>
+      <h1 id="hero-title">Big links.<br /><span>Little links.</span></h1>
+      <p class="hero-copy">Make your links short, memorable, and ready to go wherever you do.</p>
+
+      <form class="shorten-card" aria-label="Shorten a URL" (submit)="$event.preventDefault(); shortenUrl(shortUrlInput.value)">
+        <label for="long-url">Paste your long URL</label>
+        <div class="input-row">
+          <span class="input-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M10 13.5 14 9.5M8.5 15l-1 1a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0M15.5 9l1-1a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            id="long-url"
+            type="text"
+            #shortUrlInput
+            placeholder="https://example.com/your-very-long-link"
+            autocomplete="url"
+            inputmode="url"
+            aria-describedby="url-hint"
+          />
+          <button type="submit">
+            <span>Shorten URL</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <p id="url-hint" class="input-hint">No fuss, no long links. Just paste and go.</p>
+
+        @if (shortenUrlResponse(); as result) {
+          <div class="result-panel" aria-live="polite">
+            <div class="result-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="result-copy">
+              <span class="result-label">YOUR SHORT LINK IS READY</span>
+              <a class="result-url" [href]="result.shortUrl" target="_blank" rel="noopener noreferrer">{{ result.shortUrl }}</a>
+            </div>
+            <svg class="result-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        }
+      </form>
+
+      <div class="trust-note">
+        <span class="sparkle" aria-hidden="true">✦</span>
+        Free to use <span class="note-divider"></span> Ready in a click
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>MAKE EVERY CHARACTER COUNT</span>
+      <span class="footer-mark" aria-hidden="true">✳</span>
+      <span>LINKLET · SIMPLE BY DESIGN</span>
+    </footer>
+  </div>
+</main>

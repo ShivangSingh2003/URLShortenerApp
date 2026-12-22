@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: dark;
+  --app-background: #08070d;
+  --app-foreground: #f8f7ff;
+  --app-muted: #a09baa;
+  --accent-purple: #b78aff;
+  --accent-purple-strong: #9b61f4;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--app-foreground);
+  background: var(--app-background);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
