@@ -50,16 +50,23 @@
 
 h1 {
   margin: 0;
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font-size: clamp(54px, 8vw, 84px);
   font-weight: 650;
   letter-spacing: -5px;
   line-height: 0.99;
 }
 
-h1 span {
+h1 .headline-primary {
   color: var(--color-accent-text);
-  background: linear-gradient(100deg, var(--color-text) 2%, var(--color-accent-text) 51%, var(--color-primary) 100%);
+  background: linear-gradient(100deg, var(--color-text-muted) 0%, var(--color-accent-text) 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h1 .headline-accent {
+  color: var(--color-accent-text);
+  background: linear-gradient(100deg, var(--color-text-muted) 2%, var(--color-accent-text) 51%, var(--color-primary) 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -78,6 +85,55 @@ h1 span {
   background: linear-gradient(145deg, var(--color-surface), var(--color-bg));
   box-shadow: 0 22px 64px color-mix(in srgb, var(--color-bg) 65%, transparent);
   text-align: left;
+}
+
+.shorten-form-container {
+  position: relative;
+}
+
+.shorten-form-container app-shorten-form {
+  transition: opacity 150ms ease;
+}
+
+.shorten-form-container.is-loading app-shorten-form {
+  opacity: 0.4;
+}
+
+.shorten-form-spinner {
+  --loading-spinner-min-height: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: shorten-form-spinner-enter 150ms ease-out both;
+}
+
+.shorten-form-spinner-leave {
+  animation: shorten-form-spinner-leave 650ms ease both;
+}
+
+@keyframes shorten-form-spinner-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shorten-form-spinner-leave {
+  0%,
+  77% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 .trust-note {
@@ -133,5 +189,16 @@ h1 span {
   .page-footer {
     font-size: 8px;
     letter-spacing: 0.6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shorten-form-container app-shorten-form {
+    transition: none;
+  }
+
+  .shorten-form-spinner,
+  .shorten-form-spinner-leave {
+    animation: none;
   }
 }

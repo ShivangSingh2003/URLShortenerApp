@@ -7,10 +7,11 @@ import { UrlApi } from '../../../core/services/url-api';
 import { ShortLinkResult } from '../short-link-result/short-link-result';
 import { ShortenForm } from '../shorten-form/shorten-form';
 import { ErrorAlert } from '../../../shared/components/error-alert/error-alert';
+import { LoadingSpinner } from '../../../shared/components/loading-spinner/loading-spinner';
 import { Navbar } from '../../../layout/navbar/navbar';
 
 @Component({
-  imports: [Navbar, ShortenForm, ShortLinkResult, ErrorAlert],
+  imports: [Navbar, ShortenForm, ShortLinkResult, ErrorAlert, LoadingSpinner],
   selector: 'app-shorten-page',
   styleUrl: './shorten-page.css',
   templateUrl: './shorten-page.html',

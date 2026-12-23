@@ -1,0 +1,77 @@
+.lookup-page {
+  display: grid;
+  min-height: min(75vh, 48rem);
+  place-items: center;
+}
+
+.lookup-card {
+  width: 100%;
+  max-width: 38rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--color-primary) 12%, transparent),
+      transparent 58%
+    ),
+    var(--color-surface);
+  box-shadow: 0 1.25rem 3rem color-mix(in srgb, var(--color-bg) 55%, transparent);
+}
+
+.eyebrow {
+  color: var(--color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.lookup-form .form-control {
+  min-height: 3rem;
+  border-color: color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-radius: calc(var(--radius) * 0.7);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.lookup-form .form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.lookup-form .form-control:focus-visible {
+  border-color: var(--color-accent-text);
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.lookup-form .btn {
+  min-height: 3rem;
+  border-radius: calc(var(--radius) * 0.7);
+  font-weight: 600;
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.lookup-form .btn:hover {
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--color-primary) 32%, transparent);
+  transform: translateY(-1px);
+}
+
+.lookup-form .btn:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lookup-form .btn {
+    transition: none;
+  }
+
+  .lookup-form .btn:hover {
+    transform: none;
+  }
+}

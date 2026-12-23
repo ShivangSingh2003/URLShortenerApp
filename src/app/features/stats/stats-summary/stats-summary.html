@@ -1,1 +1,24 @@
-<p>stats-summary works!</p>
+<article class="summary-card p-4 p-lg-5 h-100" aria-labelledby="summary-title">
+  <div class="row g-4 align-items-center">
+    <div class="col-12 col-lg-8">
+      <p class="eyebrow text-uppercase mb-2">Your link</p>
+      <h2 id="summary-title" class="h4 mb-4">Performance summary</h2>
+      <dl class="url-details mb-0">
+        <div class="url-detail mb-3">
+          <dt class="detail-label">Short URL</dt>
+          <dd class="url-value mb-0">{{ shortUrl() }}</dd>
+        </div>
+        <div class="url-detail">
+          <dt class="detail-label">Destination</dt>
+          <dd class="url-value mb-0">{{ longUrl() }}</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="col-12 col-lg-4">
+      <div class="clicks-metric p-4 text-center">
+        <p class="detail-label mb-2">Total clicks</p>
+        <p class="clicks-value mb-0">{{ totalClicks() }}</p>
+      </div>
+    </div>
+  </div>
+</article>

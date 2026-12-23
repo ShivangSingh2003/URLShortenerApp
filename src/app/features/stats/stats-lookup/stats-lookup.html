@@ -1,1 +1,22 @@
-<p>stats-lookup works!</p>
+<main class="container lookup-page py-4 py-lg-5">
+  <section class="lookup-card p-4 p-md-5" aria-labelledby="lookup-title">
+    <p class="eyebrow text-uppercase mb-2">Link insights</p>
+    <h1 id="lookup-title" class="h2 mb-2">Look up your stats</h1>
+    <p class="text-body-secondary mb-4">Enter a short code to see how your link is performing.</p>
+
+    <form class="lookup-form d-grid gap-3" (ngSubmit)="statsLookup(shortCodeInput.value)">
+      <div>
+        <label class="form-label" for="short-code">Short code</label>
+        <input
+          #shortCodeInput
+          id="short-code"
+          class="form-control"
+          type="text"
+          placeholder="e.g. abc123"
+          required
+        />
+      </div>
+      <button class="btn btn-primary" type="submit">Lookup stats</button>
+    </form>
+  </section>
+</main>

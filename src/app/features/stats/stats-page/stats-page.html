@@ -1,1 +1,25 @@
-<p>stats-page works!</p>
+<main class="container stats-page py-4 py-lg-5">
+  <header class="page-heading mb-4 mb-lg-5">
+    <p class="eyebrow text-uppercase mb-2">Link insights</p>
+    <h1 class="h2 mb-2">URL analytics</h1>
+    <p class="text-body-secondary mb-0">
+      A quick overview of how your shortened link is performing.
+    </p>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-12">
+      <app-stats-summary
+        [shortUrl]="urlAnalytics?.shortUrl"
+        [longUrl]="urlAnalytics?.longUrl"
+        [totalClicks]="urlAnalytics?.totalClicksForUrl"
+      ></app-stats-summary>
+    </div>
+    <div class="col-12 col-lg-6">
+      <app-referrer-list [referrersInfo]="urlAnalytics?.referrersInfo"></app-referrer-list>
+    </div>
+    <div class="col-12 col-lg-6">
+      <app-clicks-by-day [dateAnalytics]="urlAnalytics?.clicksOverTime"></app-clicks-by-day>
+    </div>
+  </div>
+</main>

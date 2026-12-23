@@ -1,1 +1,21 @@
-<p>clicks-by-day works!</p>
+<section class="data-card p-4 h-100" aria-labelledby="daily-clicks-title">
+  <div class="card-heading mb-4">
+    <p class="eyebrow text-uppercase mb-2">Engagement</p>
+    <h2 id="daily-clicks-title" class="h5 mb-0">Clicks by day</h2>
+  </div>
+
+  @if (dateAnalytics(); as days) {
+    @if (days.length > 0) {
+      <ul class="data-list list-unstyled mb-0">
+        @for (day of days; track day.date) {
+          <li class="data-row">
+            <time class="data-name" [attr.datetime]="day.date">{{ day.date }}</time>
+            <span class="click-badge">{{ day.totalClicksForDate }} clicks</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-state mb-0">No daily click data is available for this link yet.</p>
+    }
+  }
+</section>

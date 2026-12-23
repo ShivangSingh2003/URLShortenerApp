@@ -4,15 +4,27 @@
 
     <section class="hero py-5" aria-labelledby="hero-title">
       <div class="eyebrow gap-2 mb-4"><span></span> THE SMARTER WAY TO SHARE</div>
-      <h1 id="hero-title">Big links.<br /><span>Little links.</span></h1>
+      <h1 id="hero-title"><span class="headline-primary">Big links.</span><br /><span class="headline-accent">Little links.</span></h1>
       <p class="hero-copy mt-4 mb-5">Make your links short, memorable, and ready to go wherever you do.</p>
 
-      <section class="shorten-card p-3 p-sm-4" aria-label="Shorten a URL">
-        <app-shorten-form
-          [loading]="loading()"
-          (longUrlSubmit)="shortenUrl($event)"
-          (valueChanged)="clearError()"
-        />
+      <section
+        class="shorten-card p-3 p-sm-4"
+        aria-label="Shorten a URL"
+      >
+        <div class="shorten-form-container" [class.is-loading]="loading()">
+          <app-shorten-form
+            [loading]="loading()"
+            (longUrlSubmit)="shortenUrl($event)"
+            (valueChanged)="clearError()"
+          />
+          @if (loading()) {
+            <app-loading-spinner
+              class="shorten-form-spinner"
+              [attr.aria-hidden]="!loading()"
+              animate.leave="shorten-form-spinner-leave"
+            />
+          }
+        </div>
 
         @if (error(); as message) {
           <app-error-alert [message]="message" />

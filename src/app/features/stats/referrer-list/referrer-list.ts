@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { IReferrerAnalytics } from '../../../core/models/ReferrerAnalytics';
 
 @Component({
   imports: [],
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './referrer-list.css',
   templateUrl: './referrer-list.html',
 })
-export class ReferrerList {}
+export class ReferrerList {
+  referrersInfo = input<IReferrerAnalytics[]>();
+
+}
+ 

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { IDateAnalytics } from '../../../core/models/DateAnalytics';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './clicks-by-day.css',
   templateUrl: './clicks-by-day.html',
 })
-export class ClicksByDay {}
+export class ClicksByDay {
+  dateAnalytics = input<IDateAnalytics[]>();
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './stats-summary.css',
   templateUrl: './stats-summary.html',
 })
-export class StatsSummary {}
+export class StatsSummary {
+  shortUrl = input<string>();
+  longUrl = input<string>();
+  totalClicks = input<number>();
+}

@@ -4,6 +4,7 @@ import { ICreateShortUrlRequest } from '../models/CreateShortUrlRequest';
 import { apiBaseUrl } from '../../environment';
 import { ICreateShortUrlResponse } from '../models/CreateShortUrlResponse';
 import { catchError, Observable, throwError } from 'rxjs';
+import { IUrlAnalyticsResponse } from '../models/UrlAnalyticsResponse';
 
 @Service()
 export class UrlApi {
@@ -15,11 +16,29 @@ export class UrlApi {
         );
     }
 
+    public getUrlAnalytics(shortUrl: string) : Observable<IUrlAnalyticsResponse> {
+        return this.http.get<IUrlAnalyticsResponse>(`${apiBaseUrl}/api/${shortUrl}/analytics`).pipe(
+            catchError((error: unknown) => this.handleGetUrlAnalyticsError(error))
+        );
+    }
+
     private handleGetShortUrlError(error: unknown): Observable<never> {
         if (error instanceof HttpErrorResponse) {
             const message = error.status === 0
                 ? 'Unable to connect to the server. Check your connection and try again.'
                 : `Unable to get short URL (HTTP ${error.status}).`;
+
+            return throwError(() => new Error(message, { cause: error }));
+        }
+
+        return throwError(() => error);
+    }
+
+    private handleGetUrlAnalyticsError(error: unknown): Observable<never> {
+        if (error instanceof HttpErrorResponse) {
+            const message = error.status === 0
+                ? 'Unable to connect to the server. Check your connection and try again.'
+                : `Unable to get URL analytics (HTTP ${error.status}).`;
 
             return throwError(() => new Error(message, { cause: error }));
         }

@@ -1,1 +1,21 @@
-<p>referrer-list works!</p>
+<section class="data-card p-4 h-100" aria-labelledby="referrers-title">
+  <div class="card-heading mb-4">
+    <p class="eyebrow text-uppercase mb-2">Traffic sources</p>
+    <h2 id="referrers-title" class="h5 mb-0">Referrers</h2>
+  </div>
+
+  @if (referrersInfo(); as referrers) {
+    @if (referrers.length > 0) {
+      <ul class="data-list list-unstyled mb-0">
+        @for (referrer of referrers; track referrer.referrer) {
+          <li class="data-row">
+            <span class="data-name">{{ referrer.referrer }}</span>
+            <span class="click-badge">{{ referrer.totalClicksForReferrer }} clicks</span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty-state mb-0">No referrer data is available for this link yet.</p>
+    }
+  }
+</section>
