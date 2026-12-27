@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.login-page {
+  background-color: var(--color-bg);
+}
+
+.login-card {
+  border: 1px solid color-mix(in srgb, var(--color-border) 65%, transparent);
+  border-radius: calc(var(--radius) * 1.5);
+  background-color: var(--color-surface);
+  box-shadow: 0 1rem 3rem color-mix(in srgb, var(--color-bg) 65%, transparent);
+}
+
+.login-kicker {
+  color: var(--color-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-heading {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.login-copy,
+.login-footer {
+  color: var(--color-text-muted);
+}
+
+.login-card .form-label {
+  font-weight: 600;
+}
+
+.login-card .form-control {
+  border-color: var(--color-border);
+  background-color: color-mix(in srgb, var(--color-bg) 55%, var(--color-surface));
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.login-card .form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.8;
+}
+
+.login-card .form-control:focus {
+  border-color: var(--color-accent-text);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-accent-text) 25%, transparent);
+}
+
+.login-submit {
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.login-submit:not(:disabled):hover {
+  box-shadow: 0 0.5rem 1.25rem color-mix(in srgb, var(--color-primary) 24%, transparent);
+  transform: translateY(-1px);
+}
+
+.login-submit:focus-visible {
+  outline: 0.18rem solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+.login-submit:disabled {
+  opacity: 0.55;
+}
+
+.login-footer a {
+  color: var(--color-accent-text);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.login-footer a:focus-visible {
+  border-radius: 0.15rem;
+  outline: 0.15rem solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card .form-control,
+  .login-submit {
+    transition: none;
+  }
+
+  .login-submit:not(:disabled):hover {
+    transform: none;
+  }
+}

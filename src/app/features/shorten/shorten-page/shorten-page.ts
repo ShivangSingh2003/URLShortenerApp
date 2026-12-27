@@ -3,7 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { defer, finalize } from 'rxjs';
 import { ICreateShortUrlRequest } from '../../../core/models/CreateShortUrlRequest';
 import { ICreateShortUrlResponse } from '../../../core/models/CreateShortUrlResponse';
-import { UrlApi } from '../../../core/services/url-api';
+import { UrlApi } from '../../../core/services/url-service/url-api';
 import { ShortLinkResult } from '../short-link-result/short-link-result';
 import { ShortenForm } from '../shorten-form/shorten-form';
 import { ErrorAlert } from '../../../shared/components/error-alert/error-alert';

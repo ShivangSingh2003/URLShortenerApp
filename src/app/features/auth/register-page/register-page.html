@@ -1,0 +1,55 @@
+<main class="register-page min-vh-100 d-flex align-items-center py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+        <section class="register-card p-4 p-md-5" aria-labelledby="register-heading">
+          <header class="mb-4">
+            <p class="register-kicker mb-3">Linkly</p>
+            <h1 class="register-heading mb-2" id="register-heading">Create your account</h1>
+            <p class="register-copy mb-0">Sign up to get started with shorter links.</p>
+          </header>
+
+          @if (error(); as message) {
+            <app-error-alert [message]="message" />
+          }
+
+          <form class="d-grid gap-4" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div>
+              <label class="form-label" for="register-email">Email address</label>
+              <input
+                class="form-control form-control-lg"
+                id="register-email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              >
+            </div>
+
+            <div>
+              <label class="form-label" for="register-password">Password</label>
+              <input
+                class="form-control form-control-lg"
+                id="register-password"
+                type="password"
+                formControlName="password"
+                autocomplete="new-password"
+                placeholder="Enter your password"
+                required
+              >
+            </div>
+
+            <button class="btn btn-primary btn-lg register-submit" type="submit" [disabled]="!registerForm.valid">
+              Create account
+            </button>
+          </form>
+
+          <p class="register-footer text-center mt-4 mb-0">
+            Already have an account? <a routerLink="/login">Sign in</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

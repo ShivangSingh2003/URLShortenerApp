@@ -1,10 +1,10 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { ICreateShortUrlRequest } from '../models/CreateShortUrlRequest';
-import { apiBaseUrl } from '../../environment';
-import { ICreateShortUrlResponse } from '../models/CreateShortUrlResponse';
+import { ICreateShortUrlRequest } from '../../models/CreateShortUrlRequest';
+import { apiBaseUrl } from '../../../environment';
+import { ICreateShortUrlResponse } from '../../models/CreateShortUrlResponse';
 import { catchError, Observable, throwError } from 'rxjs';
-import { IUrlAnalyticsResponse } from '../models/UrlAnalyticsResponse';
+import { IUrlAnalyticsResponse } from '../../models/UrlAnalyticsResponse';
 
 @Service()
 export class UrlApi {
