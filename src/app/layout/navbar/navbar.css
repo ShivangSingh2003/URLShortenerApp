@@ -65,10 +65,15 @@
 @media (max-width: 640px) {
   .topbar {
     min-height: 74px;
+    flex-wrap: wrap;
+  }
+
+  .auth-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .topbar-label {
-    font-size: 9px;
-    letter-spacing: 1px;
+    display: none;
   }
 }

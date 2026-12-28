@@ -1,0 +1,91 @@
+<main class="landing-page">
+  <div class="container landing-content py-5">
+    <section class="hero text-center" aria-labelledby="hero-title">
+      <p class="eyebrow text-uppercase mb-3">Linkly</p>
+      <h1 id="hero-title" class="display-3 fw-semibold">Short links. Simple sharing.</h1>
+      <p class="hero-copy mx-auto mt-3 mb-4">
+        Turn long URLs into short links and share them anywhere.
+      </p>
+      <a class="btn btn-primary btn-lg" routerLink="/shorten">Shorten a link</a>
+    </section>
+
+    <section class="content-section py-4 py-md-5" aria-labelledby="features-title">
+      <div class="section-heading text-center mb-4 mb-md-5">
+        <p class="eyebrow text-uppercase mb-2">What you can do</p>
+        <h2 id="features-title" class="h2 mb-0">Link sharing, made simple</h2>
+      </div>
+
+      <div class="row g-3 g-md-4">
+        <div class="col-12 col-md-4">
+          <article class="feature-card h-100 p-4">
+            <h3 class="h5 mb-3">Shorten without an account</h3>
+            <p class="text-body-secondary mb-0">Create a short link without signing in.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="feature-card h-100 p-4">
+            <h3 class="h5 mb-2">Click analytics</h3>
+            <p class="account-note mb-3">Needs an account</p>
+            <p class="text-body-secondary mb-0">
+              See total clicks, referrers and clicks per day for links you create while signed in.
+            </p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="feature-card h-100 p-4">
+            <h3 class="h5 mb-2">My links</h3>
+            <p class="account-note mb-3">Needs an account</p>
+            <p class="text-body-secondary mb-0">
+              Keep your links together in one private list.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section py-4 py-md-5" aria-labelledby="steps-title">
+      <div class="section-heading text-center mb-4 mb-md-5">
+        <p class="eyebrow text-uppercase mb-2">How it works</p>
+        <h2 id="steps-title" class="h2 mb-0">Three simple steps</h2>
+      </div>
+
+      <div class="row g-3 g-md-4">
+        <div class="col-12 col-md-4">
+          <article class="step-card h-100 p-4">
+            <span class="step-number mb-3" aria-hidden="true">01</span>
+            <h3 class="h5 mb-2">Paste a long URL</h3>
+            <p class="text-body-secondary mb-0">Add the link you want to shorten.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="step-card h-100 p-4">
+            <span class="step-number mb-3" aria-hidden="true">02</span>
+            <h3 class="h5 mb-2">Get a short link</h3>
+            <p class="text-body-secondary mb-0">Linkly creates a link that is ready to share.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="step-card h-100 p-4">
+            <span class="step-number mb-3" aria-hidden="true">03</span>
+            <h3 class="h5 mb-2">Share it</h3>
+            <p class="text-body-secondary mb-0">Send your short link wherever you need it.</p>
+          </article>
+        </div>
+      </div>
+      <p class="tracking-note text-center mt-4 mb-0">
+        Sign in to track clicks on links you create while signed in.
+      </p>
+    </section>
+
+    @if (!isLoggedIn()) {
+      <section class="signup-cta text-center p-4 p-md-5 my-4 my-md-5" aria-labelledby="signup-title">
+        <p class="eyebrow text-uppercase mb-2">For your links</p>
+        <h2 id="signup-title" class="h2 mb-3">Want to track your clicks?</h2>
+        <p class="text-body-secondary mx-auto mb-4">
+          Create an account to see analytics for links you create while signed in.
+        </p>
+        <a class="btn btn-primary" routerLink="/register">Create an account</a>
+      </section>
+    }
+  </div>
+</main>

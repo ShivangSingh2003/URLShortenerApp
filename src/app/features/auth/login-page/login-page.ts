@@ -4,7 +4,6 @@ import { inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormsModule, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ILoginRequest } from '../../../core/models/LoginRequest';
-import { ILoginResponse } from '../../../core/models/LoginResponse';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorAlert } from '../../../shared/components/error-alert/error-alert';
 
@@ -31,11 +30,8 @@ export class LoginPage {
       password: this.loginForm.value.password! 
     };
     this._authApi.Login(loginData).subscribe({
-      next: (response : ILoginResponse) => {
-        debugger;
-        console.log(response.token);
-        localStorage.setItem("jwtToken", response.token);
-        this.router.navigate(['']);
+      next: () => {
+        this.router.navigate(['/shorten']);
       },
       error : (error : unknown) => {
         this.error.set(this.getErrorMessage(error));

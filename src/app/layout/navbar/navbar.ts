@@ -1,9 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthApi } from '../../core/services/auth-service/auth-api';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
 })
-export class Navbar {}
+export class Navbar {
+  private readonly _authApi = inject(AuthApi);
+  private readonly _router = inject(Router);
+  private readonly isLoggedIn = this._authApi.isLoggedIn;
+
+  onLogout(){
+    this._authApi.Logout();
+    this._router.navigate(['']);
+  }
+  
+}

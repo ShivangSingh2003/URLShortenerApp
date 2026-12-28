@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.page-footer {
+  display: flex;
+  width: min(100% - 64px, 1184px);
+  min-height: 57px;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline: auto;
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 7%, transparent);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.page-footer a {
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+
+.page-footer a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.page-footer a:focus-visible {
+  border-radius: 0.125rem;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+.footer-brand {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .page-footer {
+    width: min(100% - 36px, 520px);
+  }
+}

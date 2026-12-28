@@ -1,9 +1,13 @@
 import { Routes } from '@angular/router';
-import { RegisterPage } from './features/auth/register-page/register-page';
 
 export const routes: Routes = [
   {
     path: '',
+    loadComponent: () =>
+      import('./layout/landing-page/landing-page').then(({ LandingPage }) => LandingPage),
+  },
+  {
+    path: 'shorten',
     loadComponent: () =>
       import('./features/shorten/shorten-page/shorten-page').then(({ ShortenPage }) => ShortenPage),
   },
@@ -26,6 +30,11 @@ export const routes: Routes = [
     path: 'stats/:shortCode',
     loadComponent: () =>
       import('./features/stats/stats-page/stats-page').then(({ StatsPage }) => StatsPage),
+  },
+  {
+    path: 'my-urls',
+    loadComponent: () =>
+      import('./features/my-urls/my-urls').then(({ MyUrls}) => MyUrls),
   },
   {
     path: 'not-found',

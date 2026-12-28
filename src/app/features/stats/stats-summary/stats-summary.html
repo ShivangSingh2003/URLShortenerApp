@@ -6,7 +6,19 @@
       <dl class="url-details mb-0">
         <div class="url-detail mb-3">
           <dt class="detail-label">Short URL</dt>
-          <dd class="url-value mb-0">{{ shortUrl() }}</dd>
+          <dd class="url-value mb-0">
+            @if (shortUrl(); as value) {
+              <a
+                class="url-link"
+                [href]="value"
+                target="_blank"
+                rel="noopener noreferrer"
+                [title]="value"
+              >
+                {{ value }}
+              </a>
+            }
+          </dd>
         </div>
         <div class="url-detail">
           <dt class="detail-label">Destination</dt>

@@ -33,6 +33,23 @@
   font-weight: 500;
 }
 
+.url-link {
+  color: var(--color-accent-text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.url-link:hover,
+.url-link:active {
+  color: var(--color-primary-hover);
+}
+
+.url-link:focus-visible {
+  border-radius: 0.2rem;
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
 .clicks-metric {
   border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
   border-radius: calc(var(--radius) * 0.8);
