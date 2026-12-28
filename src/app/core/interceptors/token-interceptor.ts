@@ -1,4 +1,6 @@
 import { HttpInterceptorFn } from '@angular/common/http';
+import { inject } from '@angular/core';
+import { AuthApi } from '../services/auth-service/auth-api';
 
 export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
   const token = localStorage.getItem('jwtToken');
@@ -8,5 +10,9 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
       Authorization: `Bearer ${token}`
     }
   });
-  return next(httpReqClone);
+
+  if(inject(AuthApi).isLoggedIn())
+    return next(httpReqClone);
+  else
+    return next(req);
 };
