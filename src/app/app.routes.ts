@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -23,16 +24,19 @@ export const routes: Routes = [
   },
   {
     path: 'stats',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/stats/stats-lookup/stats-lookup').then(({ StatsLookup }) => StatsLookup),
   },
   {
     path: 'stats/:shortCode',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/stats/stats-page/stats-page').then(({ StatsPage }) => StatsPage),
   },
   {
     path: 'my-urls',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./features/my-urls/my-urls').then(({ MyUrls}) => MyUrls),
   },

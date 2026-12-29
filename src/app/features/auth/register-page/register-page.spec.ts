@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
 import { ISignUpRequest } from '../../../core/models/SignUpRequest';
 import { AuthApi } from '../../../core/services/auth-service/auth-api';
@@ -16,13 +16,13 @@ describe('RegisterPage', () => {
     await TestBed.configureTestingModule({
       imports: [RegisterPage],
       providers: [
+        provideRouter([]),
         {
           provide: AuthApi,
           useValue: {
             RegisterUser: (_request: ISignUpRequest) => response.asObservable(),
           },
         },
-        { provide: Router, useValue: { navigate: vi.fn() } },
       ],
     }).compileComponents();
 

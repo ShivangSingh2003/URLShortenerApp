@@ -33,7 +33,7 @@ export class UrlApi {
         if (error instanceof HttpErrorResponse) {
             const message = error.status === 0
                 ? 'Unable to connect to the server. Check your connection and try again.'
-                : `Unable to get short URL (HTTP ${error.status}).`;
+                : `Unable to shorten URL (HTTP ${error.status}).`;
 
             return throwError(() => new Error(message, { cause: error }));
         }

@@ -1,5 +1,12 @@
 <header class="topbar px-3 px-md-4">
-  <a class="brand gap-2" routerLink="/" aria-label="Linkly home">
+  <a
+    class="brand gap-2"
+    routerLink="/"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page"
+    aria-label="Linkly home"
+  >
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none">
         <path d="M10 13.5 14 9.5M8.5 15l-1 1a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0M15.5 9l1-1a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -8,14 +15,43 @@
     <span>Linkly</span>
   </a>
   <nav class="auth-actions d-flex align-items-center gap-2" aria-label="Account">
-    <a class="btn btn-outline-light btn-sm" routerLink="/shorten">Shorten</a>
+    <a
+      class="btn btn-outline-light btn-sm"
+      routerLink="/shorten"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+    >Shorten</a>
     @if (!isLoggedIn()) {
-      <a class="btn btn-outline-light btn-sm" routerLink="/login">Login</a>
-      <a class="btn btn-primary btn-sm" routerLink="/register">Register</a>
+      <a
+        class="btn btn-outline-light btn-sm"
+        routerLink="/login"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >Login</a>
+      <a
+        class="btn btn-outline-light btn-sm"
+        routerLink="/register"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >Register</a>
     }
     @if (isLoggedIn()) {
-      <a class="btn btn-outline-light btn-sm" routerLink="/stats">Stats Lookup</a>
-      <a class="btn btn-outline-light btn-sm" routerLink="/my-urls">My URLs</a>
+      <a
+        class="btn btn-outline-light btn-sm"
+        routerLink="/stats"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >Stats Lookup</a>
+      <a
+        class="btn btn-outline-light btn-sm"
+        routerLink="/my-urls"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >My URLs</a>
       <button class="btn btn-outline-light btn-sm" type="button" (click)="onLogout()">Logout</button>
     }
   </nav>

@@ -51,7 +51,7 @@ export class ShortenPage {
         ? error.cause
         : null;
 
-    if (httpError?.status === 400 && typeof httpError.error === 'string' && httpError.error.trim()) {
+    if ((httpError?.status === 400 || httpError?.status === 401) && typeof httpError.error === 'string' && httpError.error.trim()) {
       return httpError.error.trim();
     }
 

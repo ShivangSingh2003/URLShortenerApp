@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Subject } from 'rxjs';
 import { ICreateShortUrlRequest } from '../../../core/models/CreateShortUrlRequest';
 import { ICreateShortUrlResponse } from '../../../core/models/CreateShortUrlResponse';
-import { UrlApi } from '../../../core/services/url-api';
+import { UrlApi } from '../../../core/services/url-service/url-api';
 import { ShortenPage } from './shorten-page';
 
 describe('ShortenPage', () => {

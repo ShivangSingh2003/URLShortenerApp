@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { AuthApi } from '../../core/services/auth-service/auth-api';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',

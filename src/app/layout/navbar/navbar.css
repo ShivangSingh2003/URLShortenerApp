@@ -58,8 +58,18 @@
 }
 
 .brand:hover,
-.brand:active {
+.brand:active,
+.brand.active {
   color: var(--color-accent-text);
+}
+
+.auth-actions .btn {
+  --bs-btn-hover-color: var(--color-primary-text);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-color: var(--color-primary-text);
+  --bs-btn-active-bg: var(--color-primary);
+  --bs-btn-active-border-color: var(--color-primary);
 }
 
 @media (max-width: 640px) {
