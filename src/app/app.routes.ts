@@ -44,5 +44,10 @@ export const routes: Routes = [
     path: 'not-found',
     loadComponent: () =>
       import('./features/not-found/not-found').then(({ NotFound }) => NotFound),
-  }
+  },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./features/not-found/not-found').then(({ NotFound }) => NotFound),
+  },
 ];
