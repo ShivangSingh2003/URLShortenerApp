@@ -1,59 +1,84 @@
-# URLShortenerApp
+# Linkly (frontend)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Angular client for Linkly, a URL shortener. The API lives in [URLShortener](https://github.com/ShivangSingh2003/URLShortener).
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Shorten an `http` or `https` URL and copy the result
+- Register and sign in with email and password (JWT)
+- View the links you created while signed in
+- Per-link analytics: total clicks, referrers and clicks per day (UTC)
+- Protected routes, and automatic logout when the session expires
 
-```bash
-ng serve
-```
+## Tech stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Angular 22 (standalone components, signals, lazy-loaded routes), Bootstrap 5, TypeScript.
 
-## Code scaffolding
+## Getting started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- Node.js (a version supported by Angular 22) and npm
+- The [backend API](https://github.com/ShivangSingh2003/URLShortener) running locally
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Run
 
 ```bash
-ng build
+git clone https://github.com/ShivangSingh2003/URLShortenerApp.git
+cd URLShortenerApp
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open http://localhost:4200.
 
-## Running unit tests
+### API address
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Set the backend URL in `src/app/environment.ts`:
+
+```ts
+export const apiBaseUrl = 'https://localhost:44312';
+```
+
+Port `44312` is the backend's IIS Express profile. If you use `dotnet run`, change this to `https://localhost:7041`.
+
+## Routes
+
+| Route | Page |
+| --- | --- |
+| `/` | Landing page |
+| `/shorten` | Create a short link |
+| `/register`, `/login` | Account |
+| `/my-urls` | Your links (sign-in required) |
+| `/stats` | Look up analytics by short code (sign-in required) |
+| `/stats/:shortCode` | Analytics for one link (owner only) |
+| any other | Not found page |
+
+## Authentication
+
+The JWT is kept in `localStorage`. An HTTP interceptor adds it to API requests, except the `/api/auth/` endpoints. If a request with a token gets a 401, the app logs out, shows a "session expired" message and opens the login page. Client-side checks are for user experience only; the API enforces access.
+
+## Project structure
+
+```
+src/app/
+  core/       API services, HTTP interceptor, models
+  features/   auth, shorten, stats, my-urls, not-found
+  guards/     route protection
+  layout/     navbar, footer, landing page
+  shared/     copy button, error alert, loading spinner
+```
+
+## Tests
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The output is written to `dist/`.
